@@ -72,3 +72,16 @@ Puedes ver una demostración del back-end de la aplicación en el siguiente vide
 
 https://github.com/user-attachments/assets/2ad4d0ad-9898-4fea-acde-42f6236d3c7b
 
+## Configuración
+
+Las credenciales no se guardan en el repositorio. Antes de ejecutar la API, configura la cadena de conexión y la clave JWT con *user secrets* o variables de entorno:
+
+```bash
+cd src/Presentation/GestorDeTurnos.API
+dotnet user-secrets init
+dotnet user-secrets set "ConnectionStrings:GDTConnection" "<tu cadena de conexión>"
+dotnet user-secrets set "ConnectionStrings:GDTIdentityConnection" "<tu cadena de conexión>"
+dotnet user-secrets set "JwtConfig:Key" "<clave secreta de 32 caracteres o más>"
+```
+
+En desarrollo, `appsettings.Development.json` usa SQL Server LocalDB.
